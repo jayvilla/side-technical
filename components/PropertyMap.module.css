@@ -22,18 +22,21 @@
 
 .pricePin {
   position: relative;
+  display: inline-flex;
+  min-width: 0;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
   transform: translate(-50%, -100%);
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 0 8px;
+  border-radius: 999px;
   background: #9c1b10;
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 1;
+  text-align: center;
   white-space: nowrap;
-  height: 24px;
-  width: 50px;
-  border-radius: 1em;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 

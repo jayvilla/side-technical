@@ -1,0 +1,181 @@
+---
+description: Side Frontend Take Home Assignment Rules
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+alwaysApply: true
+---
+
+# Context
+
+This is a frontend engineering take-home assignment for Side.
+
+The goal is to demonstrate:
+- React expertise
+- TypeScript proficiency
+- Accessibility
+- Responsive UI implementation
+- API integration
+- Testing
+- Production-quality frontend engineering
+
+Optimize for:
+1. Correctness
+2. Readability
+3. Maintainability
+4. Accessibility
+5. Thoughtful tradeoffs
+
+Avoid:
+1. Over-engineering
+2. Unnecessary abstractions
+3. Premature optimization
+4. Excessive architecture patterns
+
+---
+
+# Architecture
+
+- Keep the application structure simple and easy to understand.
+- Build as if additional pages may be added later.
+- Prefer reusable utilities over complex service layers.
+- Do not introduce repository, factory, or dependency injection patterns.
+- Keep business logic separate from UI components when practical.
+- Favor explicit code over clever code.
+
+---
+
+# React
+
+- Use functional components only.
+- Use hooks exclusively.
+- Prefer local component state.
+- Do not use Redux, MobX, Zustand, or other global state libraries.
+- Avoid unnecessary useMemo and useCallback.
+- Prefer derived state over duplicated state.
+- Keep components focused on a single responsibility.
+
+---
+
+# TypeScript
+
+- Avoid any.
+- Use explicit interfaces and types.
+- Place shared API types in /types.
+- Favor strict type safety.
+- Handle nullable and undefined values safely.
+- Prefer descriptive type names.
+
+---
+
+# Styling
+
+- Match the Figma design as closely as practical.
+- Mobile-first responsive design.
+- Support viewport widths from 375px to 1680px.
+- Use Flexbox and CSS Grid appropriately.
+- Avoid hardcoded layout values when possible.
+- Maintain consistent spacing and typography.
+- Prioritize clean, maintainable CSS.
+
+---
+
+# Accessibility
+
+- Use semantic HTML elements.
+- Interactive controls must use buttons, not divs.
+- Images must include alt text.
+- Favorite buttons must include aria-labels.
+- Maintain keyboard accessibility.
+- Preserve visible focus states.
+- Consider screen reader users.
+
+---
+
+# API Integration
+
+- Fetch property data from SimplyRETS.
+- Handle loading states.
+- Handle error states.
+- Cache listings in localStorage.
+- Keep API code isolated from presentation components.
+- Fail gracefully when data is missing.
+
+---
+
+# Local Storage
+
+- Centralize localStorage access in utility functions.
+- Use constants for storage keys.
+- Handle browser-only APIs safely.
+- Store favorites using mlsId values.
+- Store cached property listings separately from favorites.
+
+---
+
+# Maps
+
+- Keep map implementation straightforward.
+- Update visible listings when map bounds change.
+- Avoid premature optimization.
+- Prefer clarity over advanced map features.
+- Handle missing coordinates safely.
+
+---
+
+# Testing
+
+- Test behavior rather than implementation details.
+- Prioritize business-critical functionality.
+- Test formatter utilities.
+- Test favorites functionality.
+- Test property filtering logic.
+- Test rendering of key property information.
+- Avoid snapshot-only tests.
+- Ensure tests increase confidence.
+
+---
+
+# Performance
+
+- Prefer simple solutions first.
+- Optimize only when there is a clear reason.
+- Avoid unnecessary rerenders.
+- Use Next.js image optimization where appropriate.
+- Keep bundle size reasonable.
+
+---
+
+# Documentation
+
+- Document assumptions.
+- Document tradeoffs.
+- Document architectural decisions.
+- Document omitted features due to time constraints.
+- Document testing strategy.
+- Document library choices and reasoning.
+
+---
+
+# AI Usage
+
+- AI may be used for scaffolding, brainstorming, implementation assistance, and review.
+- All generated code must be reviewed and understood.
+- Do not blindly accept AI suggestions.
+- Record significant AI usage in AI_USAGE.md.
+- Document accepted, modified, and rejected AI suggestions.
+
+---
+
+# Code Review Standard
+
+Before generating code, ask:
+
+1. Is this the simplest production-ready solution?
+2. Is this readable by another engineer?
+3. Is this accessible?
+4. Is this testable?
+5. Does this satisfy the assignment requirements?
+6. Am I over-engineering this?
+
+Choose the simplest solution that satisfies all requirements.

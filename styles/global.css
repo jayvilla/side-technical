@@ -8,6 +8,7 @@
 
 :root {
   --app-header-height: 80px;
+  --app-font-family: "Open Sans", sans-serif;
 }
 
 html,
@@ -16,9 +17,13 @@ body {
   padding: 0;
 }
 
+html {
+  font-family: var(--app-font-family);
+}
+
 body {
   background: #ffffff;
-  font-family: "Open Sans", sans-serif;
+  font-family: var(--app-font-family);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,7 +32,7 @@ button,
 input,
 select,
 textarea {
-  font: inherit;
+  font-family: inherit;
   color: inherit;
 }
 

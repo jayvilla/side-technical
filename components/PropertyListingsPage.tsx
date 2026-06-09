@@ -100,7 +100,7 @@ export function PropertyListingsPage() {
 
   return (
     <>
-      <Header />
+      <Header title="Property Listings" />
       <main className={styles.layout}>
         <div
           className={`${styles.mapPanel} ${

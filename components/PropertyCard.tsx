@@ -34,6 +34,7 @@ export function PropertyCard({
             width={315}
             height={280}
             className={styles.image}
+            loading='eager'
           />
         ) : (
           <div className={styles.imageFallback} role="img" aria-label="No property photo available">

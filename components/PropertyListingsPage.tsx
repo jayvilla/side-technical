@@ -21,6 +21,7 @@ export function PropertyListingsPage() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [mapBounds, setMapBounds] = useState<PropertyBounds | null>(null);
   const [favoritePropertyIds, setFavoritePropertyIds] = useState<number[]>([]);
+  const [mobileView, setMobileView] = useState<"list" | "map">("list");
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const visibleProperties = mapBounds
@@ -87,20 +88,33 @@ export function PropertyListingsPage() {
     setMapBounds(bounds);
   }
 
+  function handleMobileViewToggle() {
+    setMobileView((currentView) => (currentView === "list" ? "map" : "list"));
+  }
+
   return (
     <>
       <Header />
       <main className={styles.layout}>
-        <div className={styles.mapPanel}>
+        <div
+          className={`${styles.mapPanel} ${
+            mobileView === "list" ? styles.mobileHidden : ""
+          }`}
+        >
           <PropertyMap
             properties={properties}
             onBoundsChange={handleMapBoundsChange}
           />
         </div>
         <section
-          className={styles.listingsPanel}
+          className={`${styles.listingsPanel} ${
+            mobileView === "map" ? styles.mobileHidden : ""
+          }`}
           aria-labelledby="property-listings-heading"
         >
+          <h2 className={styles.visuallyHidden} id="property-listings-heading">
+            Available Properties
+          </h2>
           {isLoading ? (
             <p className={styles.statusMessage}>
               {properties.length > 0
@@ -135,6 +149,16 @@ export function PropertyListingsPage() {
           ) : null}
         </section>
       </main>
+      <button
+        type="button"
+        className={styles.mobileViewButton}
+        aria-label={
+          mobileView === "list" ? "Switch to map view" : "Switch to list view"
+        }
+        onClick={handleMobileViewToggle}
+      >
+        {mobileView === "list" ? "MAP VIEW" : "LIST VIEW"}
+      </button>
     </>
   );
 }

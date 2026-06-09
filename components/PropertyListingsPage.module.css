@@ -10,13 +10,14 @@
 
 .listingsPanel {
   min-width: 0;
-  padding: 24px 16px 40px;
+  padding: 24px 16px 112px;
 }
 
 .listingsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 315px));
-  gap: 32px 24px;
+  grid-template-columns: minmax(0, 315px);
+  justify-content: center;
+  gap: 32px;
 }
 
 .statusMessage {
@@ -27,6 +28,50 @@
   color: #2d2d2d;
   font-size: 16px;
   line-height: 24px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  margin: -1px;
+  white-space: nowrap;
+}
+
+.mobileHidden {
+  display: none;
+}
+
+.mobileViewButton {
+  position: fixed;
+  left: calc((100vw - 127px) / 2);
+  bottom: 24px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 127px;
+  height: 55px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #ce87c1;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(55, 51, 66, 0.24);
+}
+
+.mobileViewButton:focus-visible {
+  outline: 3px solid #373342;
+  outline-offset: 3px;
 }
 
 @media (min-width: 900px) {
@@ -46,6 +91,16 @@
   }
 
   .listingsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 315px));
+    justify-content: start;
     gap: 40px 56px;
+  }
+
+  .mobileHidden {
+    display: block;
+  }
+
+  .mobileViewButton {
+    display: none;
   }
 }

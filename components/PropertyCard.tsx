@@ -1,10 +1,13 @@
+import Image from "next/image";
 import {
+  formatAddress,
   formatArea,
   formatBaths,
   formatCurrency,
   formatListingDate,
 } from "@/lib/formatters";
 import type { Property } from "@/types/property";
+import styles from "./PropertyCard.module.css";
 
 interface PropertyCardProps {
   property: Property;
@@ -17,32 +20,64 @@ export function PropertyCard({
   isFavorite = false,
   onFavoriteToggle,
 }: PropertyCardProps) {
-  const address = property.address?.full ?? "Address unavailable";
+  const address = formatAddress(property.address);
   const photo = property.photos?.[0];
+  const listingDate = formatListingDate(property.listDate);
 
   return (
-    <article>
-      {photo ? <img src={photo} alt={address} /> : null}
-      <div>
-        <p>{formatCurrency(property.listPrice)}</p>
-        <p>
-          {property.bedrooms ?? 0} beds ·{" "}
-          {formatBaths(property.bathsFull, property.bathsHalf)} baths ·{" "}
+    <article className={styles.card} aria-label={`Property listing ${address}`}>
+      <div className={styles.imageWrapper}>
+        {photo ? (
+          <Image
+            src={photo}
+            alt={`Photo of ${address}`}
+            width={315}
+            height={280}
+            className={styles.image}
+          />
+        ) : (
+          <div className={styles.imageFallback} role="img" aria-label="No property photo available">
+            No photo available
+          </div>
+        )}
+        <button
+          type="button"
+          className={styles.favoriteButton}
+          aria-label={
+            isFavorite
+              ? `Remove ${address} from favorites`
+              : `Save ${address} to favorites`
+          }
+          aria-pressed={isFavorite}
+          onClick={() => onFavoriteToggle?.(property.mlsId)}
+        >
+          <Image
+            src={isFavorite ? "/heart-fill.svg" : "/heart-stroke.svg"}
+            alt=""
+            aria-hidden="true"
+            width={24}
+            height={24}
+          />
+        </button>
+      </div>
+
+      <div className={styles.content}>
+        <p className={styles.details}>
+          {property.bedrooms ?? 0} BR |{" "}
+          {formatBaths(property.bathsFull, property.bathsHalf)} Bath |{" "}
           {formatArea(property.property?.area)}
         </p>
-        <p>{address}</p>
-        <p>{formatListingDate(property.listDate)}</p>
+        <h2 className={styles.price}>{formatCurrency(property.listPrice)}</h2>
+        <address className={styles.address}>{address}</address>
+        <p className={styles.listedDate}>
+          Listed:{" "}
+          {property.listDate ? (
+            <time dateTime={property.listDate}>{listingDate}</time>
+          ) : (
+            listingDate
+          )}
+        </p>
       </div>
-      <button
-        type="button"
-        aria-label={
-          isFavorite ? "Remove property from favorites" : "Save property"
-        }
-        aria-pressed={isFavorite}
-        onClick={() => onFavoriteToggle?.(property.mlsId)}
-      >
-        {isFavorite ? "Favorited" : "Favorite"}
-      </button>
     </article>
   );
 }

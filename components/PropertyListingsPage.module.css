@@ -1,0 +1,51 @@
+.layout {
+  display: grid;
+  min-height: calc(100vh - 80px);
+  background: #ffffff;
+}
+
+.mapPanel {
+  min-width: 0;
+}
+
+.listingsPanel {
+  min-width: 0;
+  padding: 24px 16px 40px;
+}
+
+.listingsPanel h2 {
+  margin: 0 0 24px;
+  color: #2d2d2d;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.listingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 315px));
+  gap: 32px 24px;
+}
+
+.statusMessage {
+  margin: 0 0 24px;
+  color: #2d2d2d;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(360px, 45vw) minmax(0, 1fr);
+  }
+
+  .mapPanel {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .listingsPanel {
+    padding: 32px;
+    overflow: auto;
+  }
+}

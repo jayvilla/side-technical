@@ -11,6 +11,7 @@ import {
   toggleFavoritePropertyId,
 } from "@/lib/storage";
 import type { Property } from "@/types/property";
+import styles from "./PropertyListingsPage.module.css";
 
 export function PropertyListingsPage() {
   const [properties, setProperties] = useState<Property[]>([]);
@@ -77,29 +78,42 @@ export function PropertyListingsPage() {
   return (
     <>
       <Header />
-      <main>
-        <PropertyMap />
-        <section aria-labelledby="property-listings-heading">
+      <main className={styles.layout}>
+        <div className={styles.mapPanel}>
+          <PropertyMap />
+        </div>
+        <section
+          className={styles.listingsPanel}
+          aria-labelledby="property-listings-heading"
+        >
           <h2 id="property-listings-heading">Available Properties</h2>
           {isLoading ? (
-            <p>
+            <p className={styles.statusMessage}>
               {properties.length > 0
                 ? "Refreshing listings..."
                 : "Loading listings..."}
             </p>
           ) : null}
-          {errorMessage ? <p role="alert">{errorMessage}</p> : null}
+          {errorMessage ? (
+            <p className={styles.statusMessage} role="alert">
+              {errorMessage}
+            </p>
+          ) : null}
           {properties.length > 0 ? (
-            properties.map((property) => (
-              <PropertyCard
-                key={property.mlsId}
-                property={property}
-                isFavorite={favoritePropertyIds.includes(property.mlsId)}
-                onFavoriteToggle={handleFavoriteToggle}
-              />
-            ))
+            <div className={styles.listingsGrid}>
+              {properties.map((property) => (
+                <PropertyCard
+                  key={property.mlsId}
+                  property={property}
+                  isFavorite={favoritePropertyIds.includes(property.mlsId)}
+                  onFavoriteToggle={handleFavoriteToggle}
+                />
+              ))}
+            </div>
           ) : !isLoading ? (
-            <p>Property listings will appear here.</p>
+            <p className={styles.statusMessage}>
+              Property listings will appear here.
+            </p>
           ) : null}
         </section>
       </main>

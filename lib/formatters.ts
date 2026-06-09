@@ -1,3 +1,10 @@
+import type { PropertyAddress } from "@/types/property";
+
+const STATE_ABBREVIATIONS: Record<string, string> = {
+  california: "CA",
+  texas: "TX",
+};
+
 export function formatBaths(full = 0, half = 0): string {
   return (full + half * 0.5).toLocaleString("en-US", {
     maximumFractionDigits: 1,
@@ -40,4 +47,19 @@ export function formatListingDate(value?: string): string {
     day: "2-digit",
     year: "2-digit",
   }).format(date);
+}
+
+export function formatAddress(address?: PropertyAddress): string {
+  if (!address) {
+    return "Address unavailable";
+  }
+
+  const street = [address.streetNumber, address.streetName]
+    .filter(Boolean)
+    .join(" ");
+  const state = address.state
+    ? STATE_ABBREVIATIONS[address.state.toLowerCase()] ?? address.state
+    : undefined;
+
+  return [street, address.city, state].filter(Boolean).join(", ") || "Address unavailable";
 }

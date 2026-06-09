@@ -63,8 +63,12 @@ export function PropertyCard({
 
       <div className={styles.content}>
         <p className={styles.details}>
-          {property.bedrooms ?? 0} BR |{" "}
-          {formatBaths(property.bathsFull, property.bathsHalf)} Bath |{" "}
+          {property.property?.bedrooms ?? 0} BR |{" "}
+          {formatBaths(
+            property.property?.bathsFull,
+            property.property?.bathsHalf,
+          )}{" "}
+          Bath |{" "}
           {formatArea(property.property?.area)}
         </p>
         <h2 className={styles.price}>{formatCurrency(property.listPrice)}</h2>

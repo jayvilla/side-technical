@@ -5,6 +5,12 @@ const STATE_ABBREVIATIONS: Record<string, string> = {
   texas: "TX",
 };
 
+function toTitleCase(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+}
+
 export function formatBaths(full = 0, half = 0): string {
   return (full + half * 0.5).toLocaleString("en-US", {
     maximumFractionDigits: 1,
@@ -16,7 +22,7 @@ export function formatArea(area?: number): string {
     return "Area unavailable";
   }
 
-  return `${area.toLocaleString("en-US")} Sq Ft`;
+  return `${area} Sq Ft`;
 }
 
 export function formatCurrency(value?: number): string {
@@ -72,8 +78,17 @@ export function formatAddress(address?: PropertyAddress): string {
     .filter(Boolean)
     .join(" ");
   const state = address.state
-    ? STATE_ABBREVIATIONS[address.state.toLowerCase()] ?? address.state
+    ? STATE_ABBREVIATIONS[address.state.toLowerCase()] ??
+      toTitleCase(address.state)
     : undefined;
+  const unit = address.unit ? `#${address.unit.replace(/^#/, "")}` : undefined;
+  const formattedStreet = [street ? toTitleCase(street) : undefined, unit]
+    .filter(Boolean)
+    .join(" ");
+  const formattedCity = address.city ? toTitleCase(address.city) : undefined;
 
-  return [street, address.city, state].filter(Boolean).join(", ") || "Address unavailable";
+  return (
+    [formattedStreet, formattedCity, state].filter(Boolean).join(", ") ||
+    "Address unavailable"
+  );
 }

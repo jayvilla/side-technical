@@ -32,6 +32,8 @@ export function isPointInBounds(
   const isWithinLongitude =
     bounds.east >= bounds.west
       ? longitude >= bounds.west && longitude <= bounds.east
+      // If the viewport crosses the anti-meridian, valid longitudes can be on
+      // either side of the split instead of between west and east numerically.
       : longitude >= bounds.west || longitude <= bounds.east;
 
   return isWithinLatitude && isWithinLongitude;
@@ -42,6 +44,8 @@ export function filterPropertiesByBounds(
   bounds: PropertyBounds,
 ): Property[] {
   return properties.filter((property) => {
+    // Listings without coordinates cannot be placed on the map, so they should
+    // not appear once a concrete bounds filter is active.
     if (!propertyHasCoordinates(property)) {
       return false;
     }

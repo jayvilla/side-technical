@@ -24,6 +24,8 @@ export function PropertyListingsPage() {
   const [mobileView, setMobileView] = useState<"list" | "map">("list");
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Map bounds filtering happens client-side because the assignment only needs
+  // the currently loaded SimplyRETS dataset to react to pan and zoom changes.
   const visibleProperties = mapBounds
     ? filterPropertiesByBounds(properties, mapBounds)
     : properties;
@@ -33,6 +35,8 @@ export function PropertyListingsPage() {
     const cachedProperties = getCachedProperties();
     const cachedFavoriteIds = getFavoritePropertyIds();
 
+    // Render cached listings immediately so users see content while the fresh
+    // API request updates state and refreshes the localStorage cache.
     if (cachedProperties.length > 0) {
       setProperties(cachedProperties);
     }
@@ -79,6 +83,8 @@ export function PropertyListingsPage() {
         mlsId,
       );
 
+      // Favorites are stored by mlsId to keep localStorage small and avoid
+      // persisting duplicate listing payloads.
       saveFavoritePropertyIds(nextFavoriteIds);
       return nextFavoriteIds;
     });

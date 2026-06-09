@@ -8,6 +8,7 @@ import {
 import type { Property } from "@/types/property";
 import styles from "./PropertyMap.module.css";
 
+// For the sake of this assignment, leaving test API key here rather than in .env
 const GOOGLE_MAPS_API_KEY = "AIzaSyCqxqAPlybcdfWGj5SX5kIDG7CmLtPiR58";
 const DEFAULT_CENTER = {
   lat: 29.7604,
@@ -75,6 +76,8 @@ export function PropertyMap({ properties, onBoundsChange }: PropertyMapProps) {
           zoom={DEFAULT_ZOOM}
           onLoad={(map) => {
             mapRef.current = map;
+            // Google may not have calculated bounds until after the map loads;
+            // report again on idle so the list catches the settled viewport.
             reportBounds();
           }}
           onIdle={reportBounds}

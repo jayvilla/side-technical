@@ -5,6 +5,8 @@ export const FAVORITE_PROPERTIES_KEY = "side.favoriteProperties";
 
 function canUseLocalStorage(): boolean {
   try {
+    // The app is statically rendered by Next.js, so browser-only storage must
+    // be guarded before hydration and in privacy-restricted browser contexts.
     return typeof window !== "undefined" && Boolean(window.localStorage);
   } catch {
     return false;

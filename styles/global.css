@@ -6,6 +6,10 @@
   box-sizing: border-box;
 }
 
+:root {
+  --app-header-height: 80px;
+}
+
 html,
 body {
   margin: 0;
@@ -13,6 +17,7 @@ body {
 }
 
 body {
+  background: #ffffff;
   font-family: "Open Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

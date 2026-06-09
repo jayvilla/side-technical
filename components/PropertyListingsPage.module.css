@@ -1,6 +1,6 @@
 .layout {
   display: grid;
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - var(--app-header-height));
   background: #ffffff;
 }
 
@@ -13,13 +13,6 @@
   padding: 24px 16px 40px;
 }
 
-.listingsPanel h2 {
-  margin: 0 0 24px;
-  color: #2d2d2d;
-  font-size: 24px;
-  line-height: 32px;
-}
-
 .listingsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 315px));
@@ -27,7 +20,10 @@
 }
 
 .statusMessage {
-  margin: 0 0 24px;
+  margin: 0;
+  padding: 24px;
+  border-radius: 8px;
+  background: #f7f7f7;
   color: #2d2d2d;
   font-size: 16px;
   line-height: 24px;
@@ -35,17 +31,21 @@
 
 @media (min-width: 900px) {
   .layout {
-    grid-template-columns: minmax(360px, 45vw) minmax(0, 1fr);
+    grid-template-columns: minmax(420px, 45vw) minmax(0, 1fr);
   }
 
   .mapPanel {
     position: sticky;
-    top: 0;
-    height: 100vh;
+    top: var(--app-header-height);
+    height: calc(100vh - var(--app-header-height));
   }
 
   .listingsPanel {
-    padding: 32px;
+    padding: 40px 48px;
     overflow: auto;
+  }
+
+  .listingsGrid {
+    gap: 40px 56px;
   }
 }

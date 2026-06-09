@@ -101,7 +101,6 @@ export function PropertyListingsPage() {
           className={styles.listingsPanel}
           aria-labelledby="property-listings-heading"
         >
-          <h2 id="property-listings-heading">Available Properties</h2>
           {isLoading ? (
             <p className={styles.statusMessage}>
               {properties.length > 0

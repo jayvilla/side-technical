@@ -51,3 +51,12 @@ export function getFavoritePropertyIds(): number[] {
 export function saveFavoritePropertyIds(mlsIds: number[]): void {
   writeToStorage(FAVORITE_PROPERTIES_KEY, mlsIds);
 }
+
+export function toggleFavoritePropertyId(
+  mlsIds: number[],
+  mlsId: number,
+): number[] {
+  return mlsIds.includes(mlsId)
+    ? mlsIds.filter((favoriteMlsId) => favoriteMlsId !== mlsId)
+    : [...mlsIds, mlsId];
+}

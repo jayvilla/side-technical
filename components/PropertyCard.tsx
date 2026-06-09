@@ -55,8 +55,8 @@ export function PropertyCard({
             src={isFavorite ? "/heart-fill.svg" : "/heart-stroke.svg"}
             alt=""
             aria-hidden="true"
-            width={24}
-            height={24}
+            width={47}
+            height={47}
           />
         </button>
       </div>

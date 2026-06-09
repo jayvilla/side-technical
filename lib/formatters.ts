@@ -31,6 +31,20 @@ export function formatCurrency(value?: number): string {
   }).format(value);
 }
 
+export function formatCompactPrice(value?: number): string {
+  if (!value) {
+    return "N/A";
+  }
+
+  if (value >= 1_000_000) {
+    return `${(value / 1_000_000).toLocaleString("en-US", {
+      maximumFractionDigits: 1,
+    })}M`;
+  }
+
+  return `${Math.round(value / 1_000).toLocaleString("en-US")}K`;
+}
+
 export function formatListingDate(value?: string): string {
   if (!value) {
     return "Date unavailable";

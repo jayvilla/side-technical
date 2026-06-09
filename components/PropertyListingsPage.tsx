@@ -2,6 +2,10 @@ import { useEffect, useState } from "react";
 import { Header } from "@/components/Header";
 import { PropertyCard } from "@/components/PropertyCard";
 import { PropertyMap } from "@/components/PropertyMap";
+import {
+  filterPropertiesByBounds,
+  type PropertyBounds,
+} from "@/lib/propertyFilters";
 import { fetchProperties } from "@/lib/simplyrets";
 import {
   cacheProperties,
@@ -15,9 +19,13 @@ import styles from "./PropertyListingsPage.module.css";
 
 export function PropertyListingsPage() {
   const [properties, setProperties] = useState<Property[]>([]);
+  const [mapBounds, setMapBounds] = useState<PropertyBounds | null>(null);
   const [favoritePropertyIds, setFavoritePropertyIds] = useState<number[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const visibleProperties = mapBounds
+    ? filterPropertiesByBounds(properties, mapBounds)
+    : properties;
 
   useEffect(() => {
     let isMounted = true;
@@ -75,12 +83,19 @@ export function PropertyListingsPage() {
     });
   }
 
+  function handleMapBoundsChange(bounds: PropertyBounds) {
+    setMapBounds(bounds);
+  }
+
   return (
     <>
       <Header />
       <main className={styles.layout}>
         <div className={styles.mapPanel}>
-          <PropertyMap />
+          <PropertyMap
+            properties={properties}
+            onBoundsChange={handleMapBoundsChange}
+          />
         </div>
         <section
           className={styles.listingsPanel}
@@ -99,9 +114,9 @@ export function PropertyListingsPage() {
               {errorMessage}
             </p>
           ) : null}
-          {properties.length > 0 ? (
+          {visibleProperties.length > 0 ? (
             <div className={styles.listingsGrid}>
-              {properties.map((property) => (
+              {visibleProperties.map((property) => (
                 <PropertyCard
                   key={property.mlsId}
                   property={property}
@@ -110,6 +125,10 @@ export function PropertyListingsPage() {
                 />
               ))}
             </div>
+          ) : !isLoading && properties.length > 0 ? (
+            <p className={styles.statusMessage}>
+              No properties are visible in the current map area.
+            </p>
           ) : !isLoading ? (
             <p className={styles.statusMessage}>
               Property listings will appear here.

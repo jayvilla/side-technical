@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Header } from "@/components/Header";
+import { EmptyState, ErrorState, LoadingState } from "@/components/PageState";
 import { PropertyCard } from "@/components/PropertyCard";
 import { PropertyMap } from "@/components/PropertyMap";
 import {
@@ -18,6 +19,7 @@ import type { Property } from "@/types/property";
 import styles from "./PropertyListingsPage.module.css";
 
 export function PropertyListingsPage() {
+  const isMountedRef = useRef(false);
   const [properties, setProperties] = useState<Property[]>([]);
   const [mapBounds, setMapBounds] = useState<PropertyBounds | null>(null);
   const [favoritePropertyIds, setFavoritePropertyIds] = useState<number[]>([]);
@@ -30,8 +32,32 @@ export function PropertyListingsPage() {
     ? filterPropertiesByBounds(properties, mapBounds)
     : properties;
 
+  const loadProperties = useCallback(async () => {
+    setIsLoading(true);
+
+    try {
+      const freshProperties = await fetchProperties();
+
+      if (!isMountedRef.current) {
+        return;
+      }
+
+      setProperties(freshProperties);
+      cacheProperties(freshProperties);
+      setErrorMessage(null);
+    } catch {
+      if (isMountedRef.current) {
+        setErrorMessage("We could not load the latest property listings.");
+      }
+    } finally {
+      if (isMountedRef.current) {
+        setIsLoading(false);
+      }
+    }
+  }, []);
+
   useEffect(() => {
-    let isMounted = true;
+    isMountedRef.current = true;
     const cachedProperties = getCachedProperties();
     const cachedFavoriteIds = getFavoritePropertyIds();
 
@@ -45,36 +71,12 @@ export function PropertyListingsPage() {
       setFavoritePropertyIds(cachedFavoriteIds);
     }
 
-    async function loadProperties() {
-      setIsLoading(true);
-      setErrorMessage(null);
-
-      try {
-        const freshProperties = await fetchProperties();
-
-        if (!isMounted) {
-          return;
-        }
-
-        setProperties(freshProperties);
-        cacheProperties(freshProperties);
-      } catch {
-        if (isMounted) {
-          setErrorMessage("We could not load the latest property listings.");
-        }
-      } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
     void loadProperties();
 
     return () => {
-      isMounted = false;
+      isMountedRef.current = false;
     };
-  }, []);
+  }, [loadProperties]);
 
   function handleFavoriteToggle(mlsId: number) {
     setFavoritePropertyIds((currentFavoriteIds) => {
@@ -122,16 +124,26 @@ export function PropertyListingsPage() {
             Available Properties
           </h2>
           {isLoading ? (
-            <p className={styles.statusMessage}>
-              {properties.length > 0
-                ? "Refreshing listings..."
-                : "Loading listings..."}
-            </p>
+            <LoadingState
+              title={
+                properties.length > 0
+                  ? "Refreshing listings"
+                  : "Loading listings"
+              }
+              message={
+                properties.length > 0
+                  ? "Showing cached results while we check for updates."
+                  : "Fetching available properties."
+              }
+            />
           ) : null}
           {errorMessage ? (
-            <p className={styles.statusMessage} role="alert">
-              {errorMessage}
-            </p>
+            <ErrorState
+              title="Listings unavailable"
+              message={errorMessage}
+              isRetrying={isLoading}
+              onRetry={loadProperties}
+            />
           ) : null}
           {visibleProperties.length > 0 ? (
             <div className={styles.listingsGrid}>
@@ -144,14 +156,16 @@ export function PropertyListingsPage() {
                 />
               ))}
             </div>
-          ) : !isLoading && properties.length > 0 ? (
-            <p className={styles.statusMessage}>
-              No properties are visible in the current map area.
-            </p>
-          ) : !isLoading ? (
-            <p className={styles.statusMessage}>
-              Property listings will appear here.
-            </p>
+          ) : !isLoading && !errorMessage && properties.length > 0 ? (
+            <EmptyState
+              title="No properties in this map area"
+              message="Move or zoom the map to see more listings."
+            />
+          ) : !isLoading && !errorMessage ? (
+            <EmptyState
+              title="No properties found"
+              message="Try again later or adjust the map area."
+            />
           ) : null}
         </section>
       </main>

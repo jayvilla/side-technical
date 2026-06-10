@@ -1,0 +1,74 @@
+.state {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 24px;
+  border-radius: 8px;
+  background: #f7f7f7;
+  color: #2d2d2d;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.message {
+  margin: 0;
+  color: #666666;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.skeleton {
+  width: 100%;
+  max-width: 315px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ececec 0%, #f7f7f7 50%, #ececec 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.retryButton {
+  justify-self: start;
+  min-width: 112px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #ce87c1;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.retryButton:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.retryButton:focus-visible {
+  outline: 3px solid #373342;
+  outline-offset: 3px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
